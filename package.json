@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "@mysten/sui.js": "^0.54.1",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "twilio": "^5.11.1"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "railways:refresh": "node scripts/sync-railway-data.js"
+  }
+}
