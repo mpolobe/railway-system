@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><head><title>Railway</title><style>body{background:#1a1a2e;color:white;font-family:sans-serif;padding:20px}input,button{padding:10px;margin:5px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #333;padding:8px}</style></head>
+<body>
+    <h2>Railway Dashboard</h2>
+    <input id="t" placeholder="Train"><input id="s" placeholder="Status"><button onclick="sub()">Submit</button>
+    <table id="tbl"><thead><tr><th>Train</th><th>Status</th></tr></thead><tbody></tbody></table>
+    <script>
+        const U="https://81hmc3curc.execute-api.eu-north-1.amazonaws.com/prod", K="None";
+        async function load(){
+            const r=await fetch(U,{headers:{'x-api-key':K}});
+            const d=await r.json();
+            document.querySelector('tbody').innerHTML=d.map(i=>`<tr><td>${i.trainId}</td><td>${i.status}</td></tr>`).join('');
+        }
+        async function sub(){
+            const data = {reportId:"T"+Date.now(), trainId:document.getElementById('t').value, status:document.getElementById('s').value, timestamp:new Date().toISOString()};
+            try {
+                const res = await fetch(U, {
+                    method: 'POST',
+                    mode: 'cors',
+                    headers: {'x-api-key': K, 'Content-Type': 'application/json'},
+                    body: JSON.stringify(data)
+                });
+                if(res.ok) load(); else alert('Error: ' + res.status);
+            } catch(e) { alert('Network Error: ' + e); }
+        }
+        load();
+    </script>
+</body></html>
